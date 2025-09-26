@@ -1,0 +1,7 @@
+notas.txt
+*.env
+*.pyc
+*/__pycache__/
+db.sqlite3
+logs/
+.pytest
