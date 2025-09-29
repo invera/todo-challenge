@@ -1,37 +1,133 @@
-# Invera ToDo-List Challenge (Python/Django Jr-SSr)
+# 📝 Todo-Challenge
 
-El propósito de esta prueba es conocer tu capacidad para crear una pequeña aplicación funcional en un límite de tiempo. A continuación, encontrarás las funciones, los requisitos y los puntos clave que debés tener en cuenta durante el desarrollo.
+A professional Django REST API for managing your ToDo list, featuring JWT authentication, PostgreSQL, Docker deployment, and comprehensive testing.
 
-## Qué queremos que hagas:
+---
 
-- El Challenge consiste en crear una aplicación web sencilla que permita a los usuarios crear y mantener una lista de tareas.
-- La entrega del resultado será en un nuevo fork de este repo y deberás hacer una pequeña demo del funcionamiento y desarrollo del proyecto ante un super comité de las más grandes mentes maestras de Invera, o a un par de devs, lo que sea más fácil de conseguir.
-- Podes contactarnos en caso que tengas alguna consulta.
+## 🚀 Features
 
-## Objetivos:
+- **User Authentication:** Register and login with JWT.
+- **Task Management:** Create, list (with pagination), search, filter by date, mark as completed, and delete tasks.
+- **API Documentation:** Interactive OpenAPI docs at `/api/docs/`.
+- **Database:** PostgreSQL (SQLite fallback for development).
+- **Testing:** Unit and integration tests included.
+- **Logging:** Console logs for debugging.
+- **Dockerized:** Quick setup with Docker and Docker Compose.
 
-El usuario de la aplicación tiene que ser capaz de:
+---
 
-- Autenticarse
-- Crear una tarea
-- Eliminar una tarea
-- Marcar tareas como completadas
-- Poder ver una lista de todas las tareas existentes
-- Filtrar/buscar tareas por fecha de creación y/o por el contenido de la misma
+## 🛠️ Tech Stack
 
-## Qué evaluamos:
+- **Backend:** Django & Django REST Framework
+- **Auth:** JWT (`djangorestframework-simplejwt`)
+- **Database:** PostgreSQL
+- **Filters/Search:** `django-filters`, DRF Search
+- **Docs:** `drf-spectacular` (Swagger UI)
+- **Containers:** Docker & Docker Compose
+- **Testing:** Pytest & Django test runner
 
-- Desarrollo utilizando Python, Django. No es necesario crear un Front-End, pero sí es necesario tener una API que permita cumplir con los objetivos de arriba.
-- Uso de librerías y paquetes estandares que reduzcan la cantidad de código propio añadido.
-- Calidad y arquitectura de código. Facilidad de lectura y mantenimiento del código. Estándares seguidos.
-- [Bonus] Manejo de logs.
-- [Bonus] Creación de tests (unitarias y de integración)
-- [Bonus] Unificar la solución propuesta en una imagen de Docker por repositorio para poder ser ejecutada en cualquier ambiente (si aplica para full stack).
+---
 
-## Requerimientos de entrega:
+## ⚡ Quickstart
 
-- Hacer un fork del proyecto y pushearlo en github. Puede ser privado.
-- La solución debe correr correctamente.
-- El Readme debe contener todas las instrucciones para poder levantar la aplicación, en caso de ser necesario, y explicar cómo se usa.
-- Disponibilidad para realizar una pequeña demo del proyecto al finalizar el challenge.
-- Tiempo para la entrega: Aproximadamente 7 días.
+### Local Setup
+
+```bash
+git clone https://github.com/yourusername/todo-challenge.git
+cd todo-challenge
+
+python -m venv .venv
+.venv\Scripts\activate  # Windows
+# source .venv/bin/activate  # Linux/Mac
+
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+App available at: [http://localhost:8000](http://localhost:8000)
+
+### Docker Setup
+
+```bash
+docker compose up --build
+```
+
+- API: [http://localhost:8000/api](http://localhost:8000/api)
+- Docs: [http://localhost:8000/api/docs/](http://localhost:8000/api/docs/)
+- Admin: [http://localhost:8000/admin/](http://localhost:8000/admin/)
+
+---
+
+## 🔑 Authentication
+
+### Register
+
+```http
+POST /api/auth/register/
+{
+  "username": "youruser",
+  "password": "yourpass"
+}
+```
+
+### Login
+
+```http
+POST /api/auth/token/
+{
+  "username": "youruser",
+  "password": "yourpass"
+}
+```
+
+Returns:  
+```json
+{
+  "access": "<JWT_TOKEN>",
+  "refresh": "<REFRESH_TOKEN>"
+}
+```
+
+Add header to requests:  
+`Authorization: Bearer <JWT_TOKEN>`
+
+---
+
+## 📚 API Endpoints
+
+| Method | Endpoint                | Description                |
+|--------|------------------------ |----------------------------|
+| POST   | `/api/tasks/`           | Create a new task          |
+| GET    | `/api/tasks/`           | List tasks (with filters)  |
+| GET    | `/api/tasks/?search=...`| Search tasks by content    |
+| GET    | `/api/tasks/?created_date_after=YYYY-MM-DD&created_date_before=YYYY-MM-DD` | Filter by date range |
+| POST   | `/api/tasks/<id>/complete/` | Mark as completed     |
+| DELETE | `/api/tasks/<id>/`      | Delete a task              |
+
+---
+
+## 🧪 Testing
+
+Run all tests:
+
+```bash
+pytest -q
+```
+
+With Docker:
+
+```bash
+docker compose exec web pytest -q
+```
+
+---
+
+## 👤 Author
+
+**Your Name**  
+[GitHub](https://github.com/AlexM1405/AlexM1405) • [LinkedIn](https://www.linkedin.com/in/alejandro-mora-developer/)
+
+---
+
+
